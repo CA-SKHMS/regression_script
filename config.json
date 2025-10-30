@@ -1,0 +1,353 @@
+{
+    "Version" : "v1.0.1",	
+    "TestServerEnvironment" :
+    {
+        "ROOT_DIR" : "/root/" ,
+        "RESULT_DIR" : "TestFarmTemp",
+        "TEST_LOGS_DIR" :  "TestFarmLogs/"
+    } ,
+
+    "HostCLI":
+    {
+        "CMD_PYTHON" : "sudo python3",
+        "CMD_PWR_STATE_COLLECTION" : "sudo nvme set-feature %s -f 2 -v %d",
+        "CMD_PCI" : "sudo lspci -vv",
+        "NUM_LINKS" : "Width x4",
+        "LINK_ATTRIB" : "TrErr- Train- SlotClk[+] DLActive- BWMgmt- ABWMgmt-",
+        "GEN_5_SPEED": "Speed 32GT/s",
+        "GEN_4_SPEED": "Speed 16GT/s",
+        "GEN_3_SPEED": "Speed 8GT/s",
+        "CMD_TOP" : "top -b -n 1 | grep fio",
+        "SCALE_GOVERNOR" : "sudo echo performance | tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor",
+        "THROUGHPUT_PROFILE" : "sudo tuned-adm profile throughput-performance",
+        "QOS_PROFILE": "sudo tuned-adm profile latency-performance",
+        "CMD_HOSTNAME": "sudo hostname",
+        "IR_CMD": "sudo drive-manager incident "
+    },
+
+    "OutputFiles":
+    {
+        "PCI_LOG" : "lspci.txt",
+        "TOP_TP_LOG" : "top_tp.csv",
+        "TOP_QOS_LOG" : "top_qos.csv",
+        "LAT_TRACKER_QOS_LOG" : "latency_tracker_qos.log",
+        "FTL_STAT_QOS_LOG" : "ftl_stat_qos.log",
+        "LAT_TRACKER_TP_LOG" : "latency_tracker_tp.log",
+        "FTL_STAT_TP_LOG" : "ftl_stat_tp.log",
+        "TP_JSON" :  "tp.json",
+        "QOS_JSON" :  "qos.json",
+        "TP_LOG_PAGE_LOG" : "logpage_tp.log",
+        "QOS_LOG_PAGE_LOG" : "logpage_qos.log",
+        "TP_LOG_PAGE_CSV" : "logpage_tp.csv",
+        "QOS_LOG_PAGE_CSV" : "logpage_qos.csv",
+
+        "MEASUREMENT_AVG_100ms":"daily_pwr_temp_100ms.csv",
+        "MEASUREMENT_AVG_1s":"daily_pwr_temp_1s.csv",
+        "MEASUREMENT_AVG_5s":"daily_pwr_temp_5s.csv",
+        "MEASUREMENT_AVG":"daily_pwr.csv",
+        "MEASUREMENT_PEAK": "daily_pwr_peak.csv",
+        "MEASUREMENT_AVG_CONSIST":"daily_pwr_consist.csv",
+        "MEASUREMENT_AVG_CONSIST_100ms":"daily_pwr_consist_temp_100ms.csv",
+        "MEASUREMENT_AVG_CONSIST_1s":"daily_pwr_consist_temp_1s.csv",
+        "MEASUREMENT_AVG_CONSIST_5s":"daily_pwr_consist_temp_5s.csv",
+        "MEAS_SUM_AVG": "daily_pwr_summary.csv",
+        "MEAS_SUM_PEAK": "daily_pwr_peak_summary.csv",
+        "MEAS_SUM_AVG_CONSIST": "daily_pwr_consist_summary.csv",
+        "drive_info_file": "drive_info.csv",
+        "COMMAND_LOGS":"command_output_pwr.csv"
+
+    },
+
+    "DependencyFiles":
+    { 
+        "PARSER_LATENCY" : "lat_parser.py",
+        "PARSER_TPUT_QOS" : "full_parser.py"
+    },
+
+    "MetricName":
+    {
+
+        "BEFORE_TEST" : "Before Test",
+        "SEQ_WR_CONSIST":      "sw_consis",
+        "SEQ_RD_CONSIST":      "sr_consis",
+        "RND_RD_CONSIST":      "rr_consis",
+        "RND_WR_CONSIST":      "rw_consis",
+        "RND_MIX_CONSIST":      "mix_consis",
+        "SEQ_WR_PRE" : "sw_pc",
+        "RND_WR_PRE" : "rw_pc",
+
+        "idle" : "idle",
+        "SEQ_WR" : "128KB Sequential Write QD128",
+        "SEQ_RD" : "128KB Sequential Read QD128",
+        "RND_RD" : "4KB Random Read QD256",
+        "RND_WR" : "4KB Random Write QD256",
+        "RND_MIX" : "4KB Random 70/30 QD256",
+        "SEQ_WR_QD1" : "128KB Sequential Write QD1",
+        "SEQ_RD_QD1" : "128KB Sequential Read QD1",
+        "RND_RD_QD1" : "4KB Random Read QD1",
+        "RND_WR_QD1" : "4KB Random Write QD1",
+        "RND_MIX_QD1" : "4KB Random 70/30 QD1",
+        "RND_RD_BS2" : "2KB Random Read QD256",
+        "RND_RD_BS2_QD1" : "2KB Random Read QD1",
+        "RND_WR_BS2" : "2KB Random Write QD256",
+        "RND_WR_BS2_QD1" : "2KB Random Write QD1",
+        "RND_MIX_BS2" : "2KB Random 70/30 QD256",
+        "RND_MIX_BS2_QD1" : "2KB Random 70/30 QD1",
+        "RND_RD_BS1" : "1KB Random Read QD256",
+        "RND_RD_BS1_QD1" : "1KB Random Read QD1",
+        "RND_WR_BS1" : "1KB Random Write QD256",
+        "RND_WR_BS1_QD1" : "1KB Random Write QD1",
+        "RND_RD_BS0_5" : "512B Random Read QD256",
+        "RND_RD_BS0_5_QD1" : "512B Random Read QD1",
+        "RND_WR_BS0_5" : "512B Random Write QD256",
+        "RND_WR_BS0_5_QD1" : "512B Random Write QD1"
+    },
+        
+    "Constant":
+    {
+
+        "SJFW4-S620BT-01A":
+    	{
+        	"QUARCH_IP_ADDR":      "ReST:172.28.114.150",
+		"QUARCH_DEVICE_ID":            "tcp::QTL1995-05-001-003"
+    	},
+	"SJFW4-S620BT-01B":
+    	{
+        	"QUARCH_IP_ADDR":      "ReST:172.28.112.79",
+		"QUARCH_DEVICE_ID":            "tcp::QTL1995-05-048-002"
+    	},
+	"SJFW4-Z690A-05":
+    	{
+        	"QUARCH_IP_ADDR":      "ReST:172.28.114.71",
+		"QUARCH_DEVICE_ID":            "tcp::QTL1995-05-048-005"
+        },
+    "SJFW4-S620BT-02A":
+        {
+            "QUARCH_IP_ADDR":      "ReST:172.28.114.209",
+        "QUARCH_DEVICE_ID":            "tcp::QTL1995-05-001-006"
+        },
+	"SJFW4-S620BT-02B":
+    	{
+        	"QUARCH_IP_ADDR":      "ReST:172.28.114.120",
+		"QUARCH_DEVICE_ID":            "tcp::QTL1995-05-001-004"
+    	},
+        
+   	"SJFW4-S1014-03":
+        {
+            "QUARCH_IP_ADDR":      "ReST:172.28.114.77",
+		"QUARCH_DEVICE_ID":            "tcp::QTL1995-05-048-001"
+        },
+    
+    "SJFW4-S1014-05":
+    {
+        "QUARCH_IP_ADDR":      "ReST:172.28.114.108",
+        "QUARCH_DEVICE_ID":            "tcp::QTL1995-05-048-004"
+    },
+
+    "SJFW4-S1014-07":
+    {
+        "QUARCH_IP_ADDR":      "ReST:172.28.114.191",
+        "QUARCH_DEVICE_ID":            "tcp::QTL1995-05-048-004"
+    },
+
+	"SJFW4-Z690A-02":
+    	{
+        	"QUARCH_IP_ADDR":      "ReST:172.28.115.59",
+		"QUARCH_DEVICE_ID":            "tcp::QTL1995-05-001-002"
+    	},
+
+	"SJFW4-Z690A-03":
+    	{
+        	"QUARCH_IP_ADDR":      "ReST:172.28.112.180",
+		"QUARCH_DEVICE_ID":            "tcp::QTL1995-05-048-006"
+    	},
+
+	"SJFW4-Z690A-01":
+    	{
+        	"QUARCH_IP_ADDR":      "ReST:172.28.113.142",
+		"QUARCH_DEVICE_ID":            "tcp::QTL1995-05-048-003"
+    	},
+
+
+    "SJFW4-S1014-02":
+        {
+            "QUARCH_IP_ADDR":      "ReST:172.28.114.150",
+            "QUARCH_DEVICE_ID":            "tcp::QTL1995-05-001-003"
+        },
+
+    "SJFW4-S1014-04":
+        {
+            "QUARCH_IP_ADDR":      "ReST:172.28.114.126",
+            "QUARCH_DEVICE_ID":            "tcp::QTL1995-05-001-005"
+        },
+    "SJFW4-S1014-06":
+        {
+            "QUARCH_IP_ADDR":      "ReST:172.28.114.209",
+            "QUARCH_DEVICE_ID":            "tcp::QTL1995-05-001-006" 
+        },
+        
+    "SJFW4-S1014-08":
+        {
+            "QUARCH_IP_ADDR":      "ReST:172.28.114.108",
+		"QUARCH_DEVICE_ID":            "tcp::QTL1995-05-001-001"
+        },
+
+	"SJFW4-S111C-02":
+    	{
+        	"QUARCH_IP_ADDR":      "ReST:172.28.114.71"
+    	},
+    "SJFW4-X670E-01":
+    {
+        "QUARCH_IP_ADDR":      "ReST:172.28.104.156",
+    "QUARCH_DEVICE_ID":            "tcp::QTL1995-05-005-005"
+    },
+    "SJFW4-X670E-02":
+    {
+        "QUARCH_IP_ADDR":      "ReST:172.28.104.122",
+    "QUARCH_DEVICE_ID":            "tcp::QTL1995-05-005-003"
+    },
+    "SJFW4-X670E-03":
+    {
+        "QUARCH_IP_ADDR":      "ReST:172.28.104.155",
+    "QUARCH_DEVICE_ID":            "tcp::QTL1995-05-048-003"
+    },
+    "SJFW4-X670E-04":
+    {
+        "QUARCH_IP_ADDR":      "ReST:172.28.105.193",
+    "QUARCH_DEVICE_ID":            "tcp::QTL1995-05-005-004"
+    },
+    "SJFW4-X670E-06":
+    {
+        "QUARCH_IP_ADDR":      "ReST:172.28.105.217",
+    "QUARCH_DEVICE_ID":            "tcp::QTL1995-05-048-001"
+    },
+    "SJFW4-X670E-07":
+    {
+        "QUARCH_IP_ADDR":      "ReST:172.28.105.193",
+    "QUARCH_DEVICE_ID":            "tcp::QTL1995-05-005-004"
+    },
+    "SJFW4-X670E-08":
+    {
+        "QUARCH_IP_ADDR":      "ReST:172.28.105.110",
+    "QUARCH_DEVICE_ID":            "tcp::QTL1995-05-048-005"
+    },
+    "SJFW4-X670E-09":
+    {
+        "QUARCH_IP_ADDR":      "ReST:172.28.105.94",
+    "QUARCH_DEVICE_ID":            "tcp::QTL1995-05-005-006"
+    },
+
+	"RUNTIMETP_EARLY_FINISH":  10,
+	"BURST_PWR":  "Y",
+	"BURST_PWR_RUNTIME":  20,
+	"BURST_SAMPLE_INTERVAL":  1562,
+    "MCTP_THRH_PWR":  6,
+	"HEADERS_BURST" : ["Metric Name","Throughput","MaxBurstPwr(W)","MaxAvgPwr(W)","AvgPwr(W)","Throughput/W","#samples"],
+	"HEADERS" : ["Metric Name","Throughput","Max Power(W)","Mean Power(W)","#samples"],
+
+
+
+        "IDLE_BETWEEN_OPERATION" : 60,
+        "TRIM_SLEEP_TIME" : 600,
+        "TOP_SLEEP_TIME": 30,
+        "SEQ_PRE_CND_QD"  : 128,
+        "SEQ_PRE_CND_BS"  : 128,
+        "RND_PRE_CND_QD"  : 128,
+        "RND_PRE_CND_BS"  : 4,
+        "RND_SUSTAINED_BS"  : 4,
+        "RND_CONSIST_QD"  : [512],
+        "RND_CONSIST_BS"  : [4],
+        "RND_CONSIST_RW_RATIO" : 70,
+        "SEQ_CONSIST_QD"  : [128],
+        "SEQ_CONSIST_BS"  : [128],
+	"NEED_SEQ_PRE_COND" : "Y",
+    "NEED_RND_PRE_COND" : "Y",
+	"NEED_SEQ_CONSIST" : "Y",
+	"NEED_RND_CONSIST" : "Y",
+        "NUM_OF_NAND" : 4,
+        "CORES" : 8,
+        "DM_ADDRESS" : "drive-manager",
+        "LOG_ID_ADDR" : [2, 254],
+        "CMN_CMD" : "sudo chrt -f 1 fio --filename=%s --numjobs=%d --iodepth=%d --offset=0M --bs=%s --size=%s --io_size=%s --rw=%s --buffered=0   --name=%s --group_reporting --disable_lat=1 --disable_slat=1 --disable_bw_measurement=1 --ioengine=libaio -percentile=99:99.9:99.99:99.999:99.9999:99.99999:99.999999:99.9999999 --eta=never --invalidate=1 --end_fsync=0 ",
+        "FIRST_LOGPAGE" : true,
+        "ON_TP_WL" : true,
+        "TOP_CPU_INDEX" : -4,
+        "WL_COUNT" : 0,
+	"NVME_DEV": ["nvme0n1", "nvme1n1", "nvme2n1", "nvme3n1", "nvme4n1", "nvme5n1", "nvme6n1"],
+	"seq_metric_name" : "%dKB Sequential %s QD%d",
+	"rand_metric_name" : "%dKB Random %s QD%d",
+	"SEQ_PRE_COND_CMD" : "sudo chrt -f 1 fio  --filename=%s --numjobs=1 --iodepth=%d --offset=0M --bs=%dK --size=%s --io_size=%s --rw=write --buffered=0 --thread --name=seqtest0 --group_reporting --disable_lat=1 --disable_slat=1 --disable_bw_measurement=1 --ioengine=libaio --percentile=99:99.9:99.99:99.999:99.9999:99.99999:99.999999:99.9999999 --eta=never --invalidate=1 --end_fsync=0",
+	"RND_PRE_COND_CMD" : "sudo chrt -f 1 fio  --filename=%s --numjobs=1 --iodepth=%d --offset=0M --bs=%dK --size=%s --io_size=%s --rw=randwrite --buffered=0 --name=randtest0 --group_reporting --disable_lat=1 --disable_slat=1 --disable_bw_measurement=1 --ioengine=libaio --percentile=99:99.9:99.99:99.999:99.9999:99.99999:99.999999:99.9999999 --eta=never --norandommap --randrepeat=0 --invalidate=1 --end_fsync=0 ",
+	"NEED_ALL_PS": false,
+	"NON_OPERATIONAL": true,
+	"MOVE_PWR_DATA": true,
+	"MASTER_PWR_PATH": "DPE001:/DTF_results/power",
+    "SEND_REGR_EMAIL": true,
+    "GEN3_SERVERS": ["DPE"],
+    "GEN4_SERVERS": ["S620BT", "S1014", "R6525"],
+    "GEN5_SERVERS": ["Z690A", "X670E", "S111C", "R660", "R6615", "S1115S", "S221DP", "WRX90E"],
+    "GEN" : 0
+
+    },
+
+    "CmdLineArguments" :
+    {
+        "DEVICE" : "/dev/nvme0n1",
+        "RUNTYPE" : "Daily",
+        "PWR" : "N",
+        "TRACE" : "N",
+        "PS" : 0,
+        "DEV_NVME" : ""
+    },
+
+
+    "WeeklyMetrics" :
+    {
+        "seqBs" : [1024,512,128,64,32,16,8,4,2,1,0.5],
+        "rndBs" : [1024,512,128,64,32,16,8,4,2,1,0.5],
+        "seqQD" : [1,4,32,128,256],
+        "rndQD" : [1,4,32,128,256,512],
+        "rrRatio" : [10,20,30,40,50,60,70,80,90],
+        "WARMUP_TIME" : 60,
+        "RUN_TIME" : 300,
+        "CONSIST_TIME" :  3600
+    },
+
+    "DailyMetrics" :
+    {
+        "seqBs" : [4, 128],
+        "rndBs" : [4, 8, 64],
+        "seqQD" : [1, 128],
+        "rndQD" : [1, 512, 1024],
+        "rrRatio" : [70, 90],
+        "WARMUP_TIME" : 60,
+        "RUN_TIME" : 300,
+        "CONSIST_TIME" : 3600
+    },
+
+    "DailyQosMetrics" :
+    {
+        "rndBs" : [4],
+        "rndQD" : [1, 32],
+        "rrRatio" : [70],
+        "WARMUP_TIME" : 100,
+        "RUN_TIME" : 3600
+    },
+
+    "WeeklyQosMetrics" :
+    {
+        "rndBs" : [4, 8, 16],
+        "rndQD" : [1, 32],
+        "rrRatio" : [25, 50, 70, 75],
+        "WARMUP_TIME" : 100,
+        "RUN_TIME" : 3600
+    },
+
+    "SSDDesc" : 
+    {
+        "DRIVE_INFO_FILE" : "drive_info.csv",
+        "DRIVE_INFO_FIELDS" : ["firmware CL", "FW Build Date", "product name", "form factor", "target market", "DWPD", "SOC channel", "NAND type","user capacity", "OP", "NAND die density", "nand dies", "DRAM Size", "max power","customer name", "customer info",  "vendor name", "SOC name", "SOC version"],
+        "DRIVE_INFO" : "driveInfo"
+    }
+}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
